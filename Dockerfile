@@ -5,8 +5,12 @@ WORKDIR /flask_app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN pip install --upgrade pip
+#RUN pip install --upgrade pip
+#COPY ./flask_app/requirements.txt /flask_app/requirements.txt
+#RUN pip install -r requirements.txt
+
+RUN pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org --upgrade pip
 COPY ./flask_app/requirements.txt /flask_app/requirements.txt
-RUN pip install -r requirements.txt
+RUN pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org -r requirements.txt
 
 COPY ./flask_app /flask_app
